@@ -37,7 +37,10 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Install .NET WebAssembly AOT workload (wasm-tools)
-        run: dotnet workload install wasm-tools --skip-manifest-update
+        working-directory: Sample Applications/Browser
+        run: |
+          dotnet --version
+          dotnet workload install wasm-tools --skip-manifest-update
 
       - name: Publish ShowcaseHost (Release + WASM AOT + Trimmed)
         working-directory: Sample Applications/Browser
