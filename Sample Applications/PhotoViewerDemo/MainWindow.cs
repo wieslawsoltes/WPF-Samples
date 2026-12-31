@@ -2,6 +2,7 @@
 // // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System;
+using System.IO;
 using System.Windows;
 using System.Windows.Data;
 
@@ -14,11 +15,31 @@ namespace PhotoViewerDemo
     {
         public PhotoCollection Photos;
 
+        private static string ResolveImagesDirectory()
+        {
+            string[] candidates =
+            {
+                Path.Combine(Environment.CurrentDirectory, "Images"),
+                Path.Combine(Environment.CurrentDirectory, "images"),
+                Path.Combine(AppContext.BaseDirectory, "Images"),
+                Path.Combine(AppContext.BaseDirectory, "images"),
+                Path.Combine("..", "..", "..", "Images")
+            };
+            foreach (var dir in candidates)
+            {
+                if (Directory.Exists(dir))
+                {
+                    return dir;
+                }
+            }
+            return Path.Combine(Environment.CurrentDirectory, "Images");
+        }
+
         public MainWindow()
         {
             InitializeComponent();
             Photos = (PhotoCollection) (Application.Current.Resources["Photos"] as ObjectDataProvider)?.Data;
-            Photos.Path = Environment.CurrentDirectory + "\\images";
+            Photos.Path = ResolveImagesDirectory();
         }
 
         private void OnPhotoClick(object sender, RoutedEventArgs e)
@@ -40,7 +61,7 @@ namespace PhotoViewerDemo
 
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            ImagesDir.Text = Environment.CurrentDirectory + "\\images";
+            ImagesDir.Text = Photos?.Path ?? ResolveImagesDirectory();
         }
     }
 }

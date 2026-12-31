@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:," />
+  <title>LibreWPF FerroUI Sample</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f3f4f6, #111318);
+      --fg: light-dark(#111827, #f3f4f6);
+      --pill-bg: light-dark(rgba(255, 255, 255, 0.88), rgba(22, 25, 34, 0.86));
+      --pill-border: light-dark(rgba(15, 23, 42, 0.14), rgba(255, 255, 255, 0.14));
+      --accent: light-dark(#2563eb, #60a5fa);
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #ferro-wpf-canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      touch-action: none;
+    }
+    #loading-overlay {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      z-index: 20;
+      transition: opacity 0.25s ease;
+    }
+    #loading-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .loader-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 24px 32px;
+      border-radius: 16px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      backdrop-filter: blur(12px);
+      text-align: center;
+    }
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--pill-border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader-title { font-size: 15px; font-weight: 600; margin: 0; }
+    .loader-sub { font-size: 12px; opacity: 0.72; margin: 0; }
+    .portal-bar {
+      position: fixed;
+      right: 12px;
+      bottom: 12px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      backdrop-filter: blur(10px);
+      font-size: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+    }
+    .portal-bar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .portal-bar a:hover { text-decoration: underline; }
+    .portal-sep { opacity: 0.35; }
+    .portal-badge { opacity: 0.75; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div id="loading-overlay" role="status" aria-live="polite">
+    <div class="loader-box">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="loader-title" id="loader-title">Loading LibreWPF WebAssembly (AOT)…</p>
+      <p class="loader-sub">FerroUI VelloCpu · .NET 10 WASM AOT</p>
+    </div>
+  </div>
+  <canvas id="ferro-wpf-canvas"></canvas>
+  <nav class="portal-bar" aria-label="Showcase navigation">
+    <a href="../">← All 22 Samples</a>
+    <span class="portal-sep" aria-hidden="true">·</span>
+    <span class="portal-badge" id="sample-badge">LibreWPF FerroUI</span>
+  </nav>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

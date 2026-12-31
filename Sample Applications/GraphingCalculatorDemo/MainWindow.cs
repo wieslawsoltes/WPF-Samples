@@ -2,6 +2,7 @@
 // // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
@@ -20,7 +21,42 @@ namespace GraphingCalculatorDemo
     public partial class MainWindow : Window //IB: was Window
     {
         private const string AnswerKey = "ans";
-        private readonly string _regSaveBase = Registry.CurrentUser.Name + @"\Software\GraphCalc\Settings";
+        private readonly string _regSaveBase = OperatingSystem.IsWindows()
+            ? Registry.CurrentUser.Name + @"\Software\GraphCalc\Settings"
+            : @"Software\GraphCalc\Settings";
+        private readonly Dictionary<string, string> _portableSettings = new(StringComparer.OrdinalIgnoreCase);
+
+        private string GetSettingValue(string name, string defaultValue)
+        {
+            if (OperatingSystem.IsWindows())
+            {
+                try
+                {
+                    return (string)Registry.GetValue(_regSaveBase, name, defaultValue) ?? defaultValue;
+                }
+                catch
+                {
+                    return defaultValue;
+                }
+            }
+            return _portableSettings.TryGetValue(name, out string value) ? value : defaultValue;
+        }
+
+        private void SetSettingValue(string name, string value)
+        {
+            if (OperatingSystem.IsWindows())
+            {
+                try
+                {
+                    Registry.SetValue(_regSaveBase, name, value, RegistryValueKind.String);
+                }
+                catch
+                {
+                }
+                return;
+            }
+            _portableSettings[name] = value;
+        }
         private DrawAxisHelper _axisHelper;
         private TextBox _focusedBox;
         private IExpression _lastAnswer;
@@ -80,25 +116,25 @@ namespace GraphingCalculatorDemo
             graphOptions3D.Header = Settings.Function3D;
 
             // Workaround for registry bug (key base must exist before getting values - else default won't work)
-            Registry.SetValue(_regSaveBase, "Version", "GraphCalc v.1.0", RegistryValueKind.String);
+            SetSettingValue("Version", "GraphCalc v.1.0");
 
-            xMin.Text = (string) Registry.GetValue(_regSaveBase, Settings.XMinReg, Settings.XMinDefault);
-            xMax.Text = (string) Registry.GetValue(_regSaveBase, Settings.XMaxReg, Settings.XMaxDefault);
-            yMin.Text = (string) Registry.GetValue(_regSaveBase, Settings.YMinReg, Settings.YMinDefault);
-            yMax.Text = (string) Registry.GetValue(_regSaveBase, Settings.YMaxReg, Settings.YMaxDefault);
+            xMin.Text = GetSettingValue(Settings.XMinReg, Settings.XMinDefault);
+            xMax.Text = GetSettingValue(Settings.XMaxReg, Settings.XMaxDefault);
+            yMin.Text = GetSettingValue(Settings.YMinReg, Settings.YMinDefault);
+            yMax.Text = GetSettingValue(Settings.YMaxReg, Settings.YMaxDefault);
 
             xMinLabel.Text = Settings.XMin;
             xMaxLabel.Text = Settings.XMax;
             yMinLabel.Text = Settings.YMin;
             yMaxLabel.Text = Settings.YMax;
 
-            xMin2D.Text = (string) Registry.GetValue(_regSaveBase, Settings.XMin2DReg, Settings.XMin2DDefault);
-            xMax2D.Text = (string) Registry.GetValue(_regSaveBase, Settings.XMax2DReg, Settings.XMax2DDefault);
-            yMin2D.Text = (string) Registry.GetValue(_regSaveBase, Settings.YMin2DReg, Settings.YMin2DDefault);
-            yMax2D.Text = (string) Registry.GetValue(_regSaveBase, Settings.YMax2DReg, Settings.YMax2DDefault);
-            tMin2D.Text = (string) Registry.GetValue(_regSaveBase, Settings.Min2DReg, Settings.Min2DDefault);
-            tMax2D.Text = (string) Registry.GetValue(_regSaveBase, Settings.Max2DReg, Settings.Max2DDefault);
-            tStep2D.Text = (string) Registry.GetValue(_regSaveBase, Settings.Step2DReg, Settings.Step2DDefault);
+            xMin2D.Text = GetSettingValue(Settings.XMin2DReg, Settings.XMin2DDefault);
+            xMax2D.Text = GetSettingValue(Settings.XMax2DReg, Settings.XMax2DDefault);
+            yMin2D.Text = GetSettingValue(Settings.YMin2DReg, Settings.YMin2DDefault);
+            yMax2D.Text = GetSettingValue(Settings.YMax2DReg, Settings.YMax2DDefault);
+            tMin2D.Text = GetSettingValue(Settings.Min2DReg, Settings.Min2DDefault);
+            tMax2D.Text = GetSettingValue(Settings.Max2DReg, Settings.Max2DDefault);
+            tStep2D.Text = GetSettingValue(Settings.Step2DReg, Settings.Step2DDefault);
 
             xMin2DLabel.Text = Settings.XMin2D;
             xMax2DLabel.Text = Settings.XMax2D;
@@ -108,12 +144,12 @@ namespace GraphingCalculatorDemo
             tMax2DLabel.Text = Settings.Max2D;
             tStep2DLabel.Text = Settings.Step2D;
 
-            uMin.Text = (string) Registry.GetValue(_regSaveBase, Settings.UMinReg, Settings.UMinDefault);
-            uMax.Text = (string) Registry.GetValue(_regSaveBase, Settings.UMaxReg, Settings.UMaxDefault);
-            uGrid.Text = (string) Registry.GetValue(_regSaveBase, Settings.UGridReg, Settings.UGridDefault);
-            vMin.Text = (string) Registry.GetValue(_regSaveBase, Settings.VMinReg, Settings.VMinDefault);
-            vMax.Text = (string) Registry.GetValue(_regSaveBase, Settings.VMaxReg, Settings.VMaxDefault);
-            vGrid.Text = (string) Registry.GetValue(_regSaveBase, Settings.VGridReg, Settings.VGridDefault);
+            uMin.Text = GetSettingValue(Settings.UMinReg, Settings.UMinDefault);
+            uMax.Text = GetSettingValue(Settings.UMaxReg, Settings.UMaxDefault);
+            uGrid.Text = GetSettingValue(Settings.UGridReg, Settings.UGridDefault);
+            vMin.Text = GetSettingValue(Settings.VMinReg, Settings.VMinDefault);
+            vMax.Text = GetSettingValue(Settings.VMaxReg, Settings.VMaxDefault);
+            vGrid.Text = GetSettingValue(Settings.VGridReg, Settings.VGridDefault);
 
             uMinLabel.Text = Settings.UMin;
             uMaxLabel.Text = Settings.UMax;
@@ -122,12 +158,12 @@ namespace GraphingCalculatorDemo
             vMaxLabel.Text = Settings.VMax;
             vGridLabel.Text = Settings.VGrid;
 
-            y.Text = (string) Registry.GetValue(_regSaveBase, Settings.YReg, Settings.YDefault);
-            xt.Text = (string) Registry.GetValue(_regSaveBase, Settings.XtReg, Settings.XtDefault);
-            yt.Text = (string) Registry.GetValue(_regSaveBase, Settings.YtReg, Settings.YtDefault);
-            fx.Text = (string) Registry.GetValue(_regSaveBase, Settings.FxReg, Settings.FxDefault);
-            fy.Text = (string) Registry.GetValue(_regSaveBase, Settings.FyReg, Settings.FyDefault);
-            fz.Text = (string) Registry.GetValue(_regSaveBase, Settings.FzReg, Settings.FzDefault);
+            y.Text = GetSettingValue(Settings.YReg, Settings.YDefault);
+            xt.Text = GetSettingValue(Settings.XtReg, Settings.XtDefault);
+            yt.Text = GetSettingValue(Settings.YtReg, Settings.YtDefault);
+            fx.Text = GetSettingValue(Settings.FxReg, Settings.FxDefault);
+            fy.Text = GetSettingValue(Settings.FyReg, Settings.FyDefault);
+            fz.Text = GetSettingValue(Settings.FzReg, Settings.FzDefault);
 
             yLabel.Text = Settings.Y;
             xtLabel.Text = Settings.Xt;
@@ -626,7 +662,7 @@ namespace GraphingCalculatorDemo
                 {
                     throw new InvalidExpressionException("The input expression must be constant");
                 }
-                Registry.SetValue(_regSaveBase, registryName, value, RegistryValueKind.String);
+                SetSettingValue(registryName, value);
             }
             catch (FunctionParserException ex)
             {
@@ -1146,7 +1182,7 @@ namespace GraphingCalculatorDemo
             try
             {
                 var exp = FunctionParser.Parse(equation);
-                Registry.SetValue(_regSaveBase, registryName, equation, RegistryValueKind.String);
+                SetSettingValue(registryName, equation);
                 return exp;
             }
             catch (FunctionParserException ex)

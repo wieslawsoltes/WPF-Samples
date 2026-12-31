@@ -1,0 +1,29 @@
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.76">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>ParticlesDemo</RootNamespace>
+    <AssemblyName>ParticlesDemo</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="..\..\ParticlesDemo\App.xaml" Link="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="..\..\ParticlesDemo\MainWindow.xaml" Link="MainWindow.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\ParticlesDemo\App.cs" Link="App.cs" />
+    <Compile Include="..\..\ParticlesDemo\MainWindow.cs" Link="MainWindow.cs" />
+    <Compile Include="..\..\ParticlesDemo\Particle.cs" Link="Particle.cs" />
+    <Compile Include="..\..\ParticlesDemo\ParticleSystem.cs" Link="ParticleSystem.cs" />
+    <Compile Include="..\..\ParticlesDemo\ParticleSystemManager.cs" Link="ParticleSystemManager.cs" />
+    <Compile Include="..\..\ParticlesDemo\Properties\Resources.Designer.cs" Link="Properties\Resources.Designer.cs" />
+    <Compile Include="..\..\ParticlesDemo\Properties\Settings.Designer.cs" Link="Properties\Settings.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\ParticlesDemo\Properties\Resources.resx" Link="Properties\Resources.resx" />
+  </ItemGroup>
+</Project>

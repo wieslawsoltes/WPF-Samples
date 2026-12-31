@@ -1,0 +1,96 @@
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.76">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>LibreWpfShowcaseHost</RootNamespace>
+    <AssemblyName>LibreWpfShowcaseHost</AssemblyName>
+    <Nullable>enable</Nullable>
+    <StartupObject>LibreWpfShowcaseHost.BrowserEntry</StartupObject>
+    <WasmInitialHeapSize>201326592</WasmInitialHeapSize>
+    <EmccCompileOptimizationFlag>-Oz</EmccCompileOptimizationFlag>
+    <EmccLinkOptimizationFlag>-Oz</EmccLinkOptimizationFlag>
+    <WasmStripILAfterAOT>true</WasmStripILAfterAOT>
+    <WasmNativeStrip>true</WasmNativeStrip>
+    <WasmEmitSymbolMap>false</WasmEmitSymbolMap>
+    <WasmDeduplication>true</WasmDeduplication>
+    <InvariantTimezone>true</InvariantTimezone>
+    <DebuggerSupport>false</DebuggerSupport>
+    <EventSourceSupport>false</EventSourceSupport>
+    <MetricsSupport>false</MetricsSupport>
+    <EnableUnsafeBinaryFormatterSerialization>false</EnableUnsafeBinaryFormatterSerialization>
+    <MetadataUpdaterSupport>false</MetadataUpdaterSupport>
+    <LibreWpfBrowserEmbedContentToVfs>true</LibreWpfBrowserEmbedContentToVfs>
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <_ShowcaseLibProps>TargetFramework=net10.0;OutputType=Library;LibreWpfBuildAsShowcaseLib=true;RuntimeIdentifier=;ProGpuWpfUseCurrentRuntimeIdentifier=false;ProGpuWpfEnablePortableBootstrap=false;LibreWpfAutoReferenceFerroUiRuntime=false</_ShowcaseLibProps>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="$(MSBuildThisFileDirectory)..\Shared\FerroWpfBrowserEntry.cs" />
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\CalculatorDemo\CalculatorDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\ConcentricRingsDemo\ConcentricRingsDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\CubeAnimationDemo\CubeAnimationDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\CustomComboBox\CustomComboBox.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\DataBindingDemo\DataBindingDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\DropShadow\DropShadow.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\EditingExaminerDemo\EditingExaminerDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\ExpenseIt\EditBoxControlLibrary\EditBoxControlLibrary.csproj" AdditionalProperties="TargetFramework=net10.0;RuntimeIdentifier=" />
+    <ProjectReference Include="..\..\ExpenseIt\ExpenseItDemo\ExpenseItDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\FontDialog\FontDialogDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\GeometryDesignerDemo\GeometryDesignerDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\GraphingCalculatorDemo\GraphingCalculatorDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\HexSphereDemo\HexSphereDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\HtmlToXamlDemo\HtmlToXamlDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\LayoutTransitionsDemo\LayoutTransitionsDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\ParticlesDemo\ParticlesDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\PhotoFlipperDemo\PhotoFlipperDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\PhotoStoreDemo\PhotoStoreDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\PhotoViewerDemo\PhotoViewerDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\SlidePuzzleDemo\SlidePuzzleDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\StickyNotesDemo\StickyNotesDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\VideoViewerDemo\VideoViewerDemo.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+    <ProjectReference Include="..\..\WPFGallery\WPFGallery.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
+  </ItemGroup>
+
+  <!-- Stage file-based sample Content into Emscripten VFS (Images/, Photos/, media/, intro.wmv) -->
+  <ItemGroup>
+    <Content Include="..\..\PhotoViewerDemo\Images\*.jpg" Link="Images\%(Filename)%(Extension)" />
+    <Content Include="..\..\PhotoStoreDemo\Photos\*.jpg" Link="Photos\%(Filename)%(Extension)" />
+    <Content Include="..\..\VideoViewerDemo\media\*.wmv" Link="media\%(Filename)%(Extension)" />
+    <Content Include="..\..\SlidePuzzleDemo\intro.wmv" Link="intro.wmv" />
+  </ItemGroup>
+
+  <!-- Preserve all 22 sample assemblies and MVVM/XAML runtime helpers under PublishTrimmed=true -->
+  <ItemGroup>
+    <TrimmerRootAssembly Include="CalculatorDemo" />
+    <TrimmerRootAssembly Include="ConcentricRingsDemo" />
+    <TrimmerRootAssembly Include="CubeAnimationDemo" />
+    <TrimmerRootAssembly Include="CustomComboBox" />
+    <TrimmerRootAssembly Include="DataBindingDemo" />
+    <TrimmerRootAssembly Include="DropShadow" />
+    <TrimmerRootAssembly Include="EditingExaminerDemo" />
+    <TrimmerRootAssembly Include="EditBoxControlLibrary" />
+    <TrimmerRootAssembly Include="ExpenseIt9" />
+    <TrimmerRootAssembly Include="FontDialog" />
+    <TrimmerRootAssembly Include="GeometryDesignerDemo" />
+    <TrimmerRootAssembly Include="GraphingCalculatorDemo" />
+    <TrimmerRootAssembly Include="HexSphereDemo" />
+    <TrimmerRootAssembly Include="HtmlToXamlDemo" />
+    <TrimmerRootAssembly Include="LayoutTransitionsDemo" />
+    <TrimmerRootAssembly Include="ParticlesDemo" />
+    <TrimmerRootAssembly Include="PhotoFlipperDemo" />
+    <TrimmerRootAssembly Include="PhotoStoreDemo" />
+    <TrimmerRootAssembly Include="PhotoViewerDemo" />
+    <TrimmerRootAssembly Include="SlidePuzzleDemo" />
+    <TrimmerRootAssembly Include="StickyNotesDemo" />
+    <TrimmerRootAssembly Include="VideoViewerDemo" />
+    <TrimmerRootAssembly Include="WPFGallery" />
+    <TrimmerRootAssembly Include="CommunityToolkit.Mvvm" />
+    <TrimmerRootAssembly Include="Microsoft.Xaml.Behaviors" />
+  </ItemGroup>
+</Project>

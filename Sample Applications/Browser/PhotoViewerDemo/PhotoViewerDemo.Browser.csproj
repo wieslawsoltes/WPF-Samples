@@ -1,0 +1,49 @@
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.76">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>PhotoViewerDemo</RootNamespace>
+    <AssemblyName>PhotoViewerDemo</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="..\..\PhotoViewerDemo\App.xaml" Link="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="..\..\PhotoViewerDemo\MainWindow.xaml" Link="MainWindow.xaml" />
+    <Page Include="..\..\PhotoViewerDemo\PhotoViewer.xaml" Link="PhotoViewer.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\PhotoViewerDemo\App.cs" Link="App.cs" />
+    <Compile Include="..\..\PhotoViewerDemo\ColorRepresentation.cs" Link="ColorRepresentation.cs" />
+    <Compile Include="..\..\PhotoViewerDemo\CroppingAdorner.cs" Link="CroppingAdorner.cs" />
+    <Compile Include="..\..\PhotoViewerDemo\ExifMetadata.cs" Link="ExifMetadata.cs" />
+    <Compile Include="..\..\PhotoViewerDemo\ExposureMode.cs" Link="ExposureMode.cs" />
+    <Compile Include="..\..\PhotoViewerDemo\ExposureModeConverter.cs" Link="ExposureModeConverter.cs" />
+    <Compile Include="..\..\PhotoViewerDemo\ExposureTimeConverter.cs" Link="ExposureTimeConverter.cs" />
+    <Compile Include="..\..\PhotoViewerDemo\FlashMode.cs" Link="FlashMode.cs" />
+    <Compile Include="..\..\PhotoViewerDemo\FocalLengthConverter.cs" Link="FocalLengthConverter.cs" />
+    <Compile Include="..\..\PhotoViewerDemo\LensApertureConverter.cs" Link="LensApertureConverter.cs" />
+    <Compile Include="..\..\PhotoViewerDemo\MainWindow.cs" Link="MainWindow.cs" />
+    <Compile Include="..\..\PhotoViewerDemo\Photo.cs" Link="Photo.cs" />
+    <Compile Include="..\..\PhotoViewerDemo\PhotoCollection.cs" Link="PhotoCollection.cs" />
+    <Compile Include="..\..\PhotoViewerDemo\PhotoSizeConverter.cs" Link="PhotoSizeConverter.cs" />
+    <Compile Include="..\..\PhotoViewerDemo\PhotoViewer.cs" Link="PhotoViewer.cs" />
+    <Compile Include="..\..\PhotoViewerDemo\WhiteBalanceMode.cs" Link="WhiteBalanceMode.cs" />
+    <Compile Include="..\..\PhotoViewerDemo\Properties\Resources.Designer.cs" Link="Properties\Resources.Designer.cs" />
+    <Compile Include="..\..\PhotoViewerDemo\Properties\Settings.Designer.cs" Link="Properties\Settings.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\PhotoViewerDemo\Images\market 031.jpg" Link="Images\market 031.jpg" />
+    <Content Include="..\..\PhotoViewerDemo\Images\market 032.jpg" Link="Images\market 032.jpg" />
+    <Content Include="..\..\PhotoViewerDemo\Images\market 034.jpg" Link="Images\market 034.jpg" />
+    <Content Include="..\..\PhotoViewerDemo\Images\market 039.jpg" Link="Images\market 039.jpg" />
+    <Content Include="..\..\PhotoViewerDemo\Images\market 040.jpg" Link="Images\market 040.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\PhotoViewerDemo\Properties\Resources.resx" Link="Properties\Resources.resx" />
+  </ItemGroup>
+</Project>

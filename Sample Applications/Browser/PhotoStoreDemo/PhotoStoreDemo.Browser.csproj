@@ -1,0 +1,58 @@
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.76">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>PhotoStoreDemo</RootNamespace>
+    <AssemblyName>PhotoStoreDemo</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="..\..\PhotoStoreDemo\App.xaml" Link="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="..\..\PhotoStoreDemo\MainWindow.xaml" Link="MainWindow.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\PhotoStoreDemo\App.cs" Link="App.cs" />
+    <Compile Include="..\..\PhotoStoreDemo\GreetingCard.cs" Link="GreetingCard.cs" />
+    <Compile Include="..\..\PhotoStoreDemo\ImageFile.cs" Link="ImageFile.cs" />
+    <Compile Include="..\..\PhotoStoreDemo\MainWindow.cs" Link="MainWindow.cs" />
+    <Compile Include="..\..\PhotoStoreDemo\PhotoList.cs" Link="PhotoList.cs" />
+    <Compile Include="..\..\PhotoStoreDemo\Print.cs" Link="Print.cs" />
+    <Compile Include="..\..\PhotoStoreDemo\PrintBase.cs" Link="PrintBase.cs" />
+    <Compile Include="..\..\PhotoStoreDemo\PrintList.cs" Link="PrintList.cs" />
+    <Compile Include="..\..\PhotoStoreDemo\PrintType.cs" Link="PrintType.cs" />
+    <Compile Include="..\..\PhotoStoreDemo\PrintTypeList.cs" Link="PrintTypeList.cs" />
+    <Compile Include="..\..\PhotoStoreDemo\RubberbandAdorner.cs" Link="RubberbandAdorner.cs" />
+    <Compile Include="..\..\PhotoStoreDemo\Shirt.cs" Link="Shirt.cs" />
+    <Compile Include="..\..\PhotoStoreDemo\Properties\Resources.Designer.cs" Link="Properties\Resources.Designer.cs" />
+    <Compile Include="..\..\PhotoStoreDemo\Properties\Settings.Designer.cs" Link="Properties\Settings.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="..\..\PhotoStoreDemo\Photos\flower1.jpg" Link="Photos\flower1.jpg" />
+    <Resource Include="..\..\PhotoStoreDemo\Photos\flower2.jpg" Link="Photos\flower2.jpg" />
+    <Resource Include="..\..\PhotoStoreDemo\Photos\leaf1.jpg" Link="Photos\leaf1.jpg" />
+    <Resource Include="..\..\PhotoStoreDemo\Photos\leaf2.jpg" Link="Photos\leaf2.jpg" />
+    <Resource Include="..\..\PhotoStoreDemo\Photos\skyline.jpg" Link="Photos\skyline.jpg" />
+    <Resource Include="..\..\PhotoStoreDemo\Photos\sunlight through sequoias.jpg" Link="Photos\sunlight through sequoias.jpg" />
+    <Resource Include="..\..\PhotoStoreDemo\Photos\sunset.jpg" Link="Photos\sunset.jpg" />
+    <Resource Include="..\..\PhotoStoreDemo\Photos\winter1.jpg" Link="Photos\winter1.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\PhotoStoreDemo\Photos\flower1.jpg" Link="Photos\flower1.jpg" />
+    <Content Include="..\..\PhotoStoreDemo\Photos\flower2.jpg" Link="Photos\flower2.jpg" />
+    <Content Include="..\..\PhotoStoreDemo\Photos\leaf1.jpg" Link="Photos\leaf1.jpg" />
+    <Content Include="..\..\PhotoStoreDemo\Photos\leaf2.jpg" Link="Photos\leaf2.jpg" />
+    <Content Include="..\..\PhotoStoreDemo\Photos\skyline.jpg" Link="Photos\skyline.jpg" />
+    <Content Include="..\..\PhotoStoreDemo\Photos\sunlight through sequoias.jpg" Link="Photos\sunlight through sequoias.jpg" />
+    <Content Include="..\..\PhotoStoreDemo\Photos\sunset.jpg" Link="Photos\sunset.jpg" />
+    <Content Include="..\..\PhotoStoreDemo\Photos\winter1.jpg" Link="Photos\winter1.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\PhotoStoreDemo\Properties\Resources.resx" Link="Properties\Resources.resx" />
+  </ItemGroup>
+</Project>

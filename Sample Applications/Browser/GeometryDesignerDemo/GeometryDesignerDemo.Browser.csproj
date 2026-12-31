@@ -1,0 +1,26 @@
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.76">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>GeometryDesignerDemo</RootNamespace>
+    <AssemblyName>GeometryDesignerDemo</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="..\..\GeometryDesignerDemo\App.xaml" Link="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="..\..\GeometryDesignerDemo\MainWindow.xaml" Link="MainWindow.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\GeometryDesignerDemo\App.cs" Link="App.cs" />
+    <Compile Include="..\..\GeometryDesignerDemo\MainWindow.cs" Link="MainWindow.cs" />
+    <Compile Include="..\..\GeometryDesignerDemo\Properties\Resources.Designer.cs" Link="Properties\Resources.Designer.cs" />
+    <Compile Include="..\..\GeometryDesignerDemo\Properties\Settings.Designer.cs" Link="Properties\Settings.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\GeometryDesignerDemo\Properties\Resources.resx" Link="Properties\Resources.resx" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,19 @@
+<Project>
+  <!-- When referenced by Browser/ShowcaseHost/ShowcaseHost.Browser.csproj to build all 22 samples
+       into a single shared Release WASM AOT runtime bundle for GitHub Pages sub-folders, compile
+       each sample as a portable net10.0 class library preserving its exact AssemblyName & BAML resources. -->
+  <PropertyGroup Condition="'$(LibreWpfBuildAsShowcaseLib)' == 'true'">
+    <OutputType>Library</OutputType>
+    <StartupObject></StartupObject>
+    <ProGpuWpfUseCurrentRuntimeIdentifier>false</ProGpuWpfUseCurrentRuntimeIdentifier>
+    <RuntimeIdentifier></RuntimeIdentifier>
+    <ProGpuWpfEnablePortableBootstrap>false</ProGpuWpfEnablePortableBootstrap>
+    <LibreWpfAutoReferenceFerroUiRuntime>false</LibreWpfAutoReferenceFerroUiRuntime>
+    <NoWarn>$(NoWarn);WPF0001;CS0618;CS0168;CS0219;CS0414;CS0649;CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625;NETSDK1137</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(LibreWpfBuildAsShowcaseLib)' == 'true'">
+    <Page Include="@(ApplicationDefinition)" />
+    <ApplicationDefinition Remove="@(ApplicationDefinition)" />
+  </ItemGroup>
+</Project>

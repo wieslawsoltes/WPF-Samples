@@ -1,0 +1,71 @@
+name: Deploy WPF Samples (LibreWPF + FerroUI WASM AOT) to GitHub Pages
+
+on:
+  push:
+    branches:
+      - librewpf-wpfgallery
+    paths:
+      - 'Sample Applications/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-wpf-samples
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build 22 WPF Samples (Release WASM AOT + Trimmed) & Deploy Pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout WPF-Samples
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install .NET WebAssembly AOT workload (wasm-tools)
+        run: dotnet workload install wasm-tools --skip-manifest-update
+
+      - name: Publish ShowcaseHost (Release + WASM AOT + Trimmed)
+        working-directory: Sample Applications/Browser
+        run: |
+          dotnet publish ShowcaseHost/ShowcaseHost.Browser.csproj \
+            --configuration Release \
+            -p:RunAOTCompilation=true \
+            -p:PublishTrimmed=true \
+            -p:TrimMode=partial \
+            --verbosity minimal
+
+      - name: Assemble GitHub Pages site (Portal + shared _framework + 22 sub-folders)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "Sample Applications/Browser/assemble-pages.py" \
+            --browser-dir "Sample Applications/Browser" \
+            --framework-dir "Sample Applications/Browser/ShowcaseHost/bin/Release/net10.0/publish/wwwroot/_framework" \
+            --output-dir "${GITHUB_WORKSPACE}/_site"
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

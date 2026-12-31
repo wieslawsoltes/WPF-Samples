@@ -1,0 +1,28 @@
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.76">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>LayoutTransitionsDemo</RootNamespace>
+    <AssemblyName>LayoutTransitionsDemo</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="..\..\LayoutTransitionsDemo\App.xaml" Link="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="..\..\LayoutTransitionsDemo\MainWindow.xaml" Link="MainWindow.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\LayoutTransitionsDemo\App.cs" Link="App.cs" />
+    <Compile Include="..\..\LayoutTransitionsDemo\LayoutToLayoutHost.cs" Link="LayoutToLayoutHost.cs" />
+    <Compile Include="..\..\LayoutTransitionsDemo\LayoutToLayoutTarget.cs" Link="LayoutToLayoutTarget.cs" />
+    <Compile Include="..\..\LayoutTransitionsDemo\MainWindow.cs" Link="MainWindow.cs" />
+    <Compile Include="..\..\LayoutTransitionsDemo\Properties\Resources.Designer.cs" Link="Properties\Resources.Designer.cs" />
+    <Compile Include="..\..\LayoutTransitionsDemo\Properties\Settings.Designer.cs" Link="Properties\Settings.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\LayoutTransitionsDemo\Properties\Resources.resx" Link="Properties\Resources.resx" />
+  </ItemGroup>
+</Project>

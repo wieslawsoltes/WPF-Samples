@@ -18,9 +18,15 @@ namespace WPFGallery;
 public partial class App : Application
 {
 
-    private static readonly IHost _host = Host.CreateDefaultBuilder()
-        .ConfigureServices((context, services) =>
-        {
+    private static IServiceProvider? _browserServices;
+    private static readonly IHost? _host = OperatingSystem.IsBrowser()
+        ? null
+        : Host.CreateDefaultBuilder()
+            .ConfigureServices((_, services) => ConfigureAppServices(services))
+            .Build();
+
+    private static void ConfigureAppServices(IServiceCollection services)
+    {
             services.AddSingleton<INavigationService, NavigationService>();
             services.AddSingleton<MainWindow>();
             services.AddSingleton<MainWindowViewModel>();
@@ -144,18 +150,34 @@ public partial class App : Application
 
             services.AddSingleton<SettingsPage>();
             services.AddSingleton<SettingsPageViewModel>();
-        }).Build();
+    }
 
+    private static IServiceProvider GetServices()
+    {
+        if (_host is not null)
+        {
+            return _host.Services;
+        }
+
+        if (_browserServices is null)
+        {
+            var services = new ServiceCollection();
+            ConfigureAppServices(services);
+            _browserServices = services.BuildServiceProvider();
+        }
+
+        return _browserServices;
+    }
 
     [STAThread]
     public static void Main()
     {
-        _host.Start();
+        _host?.Start();
 
         App app = new();
         app.InitializeComponent();
         app.ApplyDeemphasizedTextOpacity();
-        app.MainWindow = _host.Services.GetRequiredService<MainWindow>();
+        app.MainWindow = GetServices().GetRequiredService<MainWindow>();
         app.MainWindow.Visibility = Visibility.Visible;
         app.Run();
     }

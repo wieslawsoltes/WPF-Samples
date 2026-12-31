@@ -1,0 +1,32 @@
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.76">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>CubeAnimationDemo</RootNamespace>
+    <AssemblyName>CubeAnimationDemo</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="..\..\CubeAnimationDemo\App.xaml" Link="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="..\..\CubeAnimationDemo\MainWindow.xaml" Link="MainWindow.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\CubeAnimationDemo\TrackBall.cs" Link="TrackBall.cs" />
+    <Compile Include="..\..\CubeAnimationDemo\App.cs" Link="App.cs" />
+    <Compile Include="..\..\CubeAnimationDemo\MainWindow.cs" Link="MainWindow.cs" />
+    <Compile Include="..\..\CubeAnimationDemo\Properties\Resources.Designer.cs" Link="Properties\Resources.Designer.cs" />
+    <Compile Include="..\..\CubeAnimationDemo\Properties\Settings.Designer.cs" Link="Properties\Settings.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="..\..\CubeAnimationDemo\Images\roundcornersheet.png" Link="Images\roundcornersheet.png" />
+    <Resource Include="..\..\CubeAnimationDemo\Images\star.png" Link="Images\star.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\CubeAnimationDemo\Properties\Resources.resx" Link="Properties\Resources.resx" />
+  </ItemGroup>
+</Project>

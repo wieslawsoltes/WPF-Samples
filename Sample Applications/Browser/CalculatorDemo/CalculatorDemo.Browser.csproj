@@ -1,0 +1,31 @@
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.76">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>CalculatorDemo</RootNamespace>
+    <AssemblyName>CalculatorDemo</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="..\..\CalculatorDemo\App.xaml" Link="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="..\..\CalculatorDemo\MainWindow.xaml" Link="MainWindow.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\CalculatorDemo\App.cs" Link="App.cs" />
+    <Compile Include="..\..\CalculatorDemo\MainWindow.cs" Link="MainWindow.cs" />
+    <Compile Include="..\..\CalculatorDemo\MyTextBox.cs" Link="MyTextBox.cs" />
+    <Compile Include="..\..\CalculatorDemo\Properties\Resources.Designer.cs" Link="Properties\Resources.Designer.cs" />
+    <Compile Include="..\..\CalculatorDemo\Properties\Settings.Designer.cs" Link="Properties\Settings.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="..\..\CalculatorDemo\appicon.ico" Link="appicon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\CalculatorDemo\Properties\Resources.resx" Link="Properties\Resources.resx" />
+  </ItemGroup>
+</Project>

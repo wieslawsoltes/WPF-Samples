@@ -1,0 +1,35 @@
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.76">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>HtmlToXamlDemo</RootNamespace>
+    <AssemblyName>HtmlToXamlDemo</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="..\..\HtmlToXamlDemo\App.xaml" Link="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="..\..\HtmlToXamlDemo\MainWindow.xaml" Link="MainWindow.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\HtmlToXamlDemo\App.cs" Link="App.cs" />
+    <Compile Include="..\..\HtmlToXamlDemo\CssStylesheet.cs" Link="CssStylesheet.cs" />
+    <Compile Include="..\..\HtmlToXamlDemo\HtmlCSSParser.cs" Link="HtmlCSSParser.cs" />
+    <Compile Include="..\..\HtmlToXamlDemo\HtmlEncodedTextWriter.cs" Link="HtmlEncodedTextWriter.cs" />
+    <Compile Include="..\..\HtmlToXamlDemo\HtmlFromXamlConverter.cs" Link="HtmlFromXamlConverter.cs" />
+    <Compile Include="..\..\HtmlToXamlDemo\HtmlLexicalAnalyzer.cs" Link="HtmlLexicalAnalyzer.cs" />
+    <Compile Include="..\..\HtmlToXamlDemo\HtmlParser.cs" Link="HtmlParser.cs" />
+    <Compile Include="..\..\HtmlToXamlDemo\HtmlSchema.cs" Link="HtmlSchema.cs" />
+    <Compile Include="..\..\HtmlToXamlDemo\HtmlToXamlConverter.cs" Link="HtmlToXamlConverter.cs" />
+    <Compile Include="..\..\HtmlToXamlDemo\HtmlTokenType.cs" Link="HtmlTokenType.cs" />
+    <Compile Include="..\..\HtmlToXamlDemo\MainWindow.cs" Link="MainWindow.cs" />
+    <Compile Include="..\..\HtmlToXamlDemo\Properties\Resources.Designer.cs" Link="Properties\Resources.Designer.cs" />
+    <Compile Include="..\..\HtmlToXamlDemo\Properties\Settings.Designer.cs" Link="Properties\Settings.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\HtmlToXamlDemo\Properties\Resources.resx" Link="Properties\Resources.resx" />
+  </ItemGroup>
+</Project>

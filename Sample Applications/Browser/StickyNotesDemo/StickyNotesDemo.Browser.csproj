@@ -1,0 +1,36 @@
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.76">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>StickyNotesDemo</RootNamespace>
+    <AssemblyName>StickyNotesDemo</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="..\..\StickyNotesDemo\App.xaml" Link="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="..\..\StickyNotesDemo\MainWindow.xaml" Link="MainWindow.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\StickyNotesDemo\PropNames.cs" Link="PropNames.cs" />
+    <Compile Include="..\..\StickyNotesDemo\Window2.cs" Link="Window2.cs" />
+    <Compile Include="..\..\StickyNotesDemo\App.cs" Link="App.cs" />
+    <Compile Include="..\..\StickyNotesDemo\Dialog.cs" Link="Dialog.cs" />
+    <Compile Include="..\..\StickyNotesDemo\Email.cs" Link="Email.cs" />
+    <Compile Include="..\..\StickyNotesDemo\EmailDialog.cs" Link="EmailDialog.cs" />
+    <Compile Include="..\..\StickyNotesDemo\MailSettingsDialog.cs" Link="MailSettingsDialog.cs" />
+    <Compile Include="..\..\StickyNotesDemo\MainWindow.cs" Link="MainWindow.cs" />
+    <Compile Include="..\..\StickyNotesDemo\Properties\Resources.Designer.cs" Link="Properties\Resources.Designer.cs" />
+    <Compile Include="..\..\StickyNotesDemo\Properties\Settings.Designer.cs" Link="Properties\Settings.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="..\..\StickyNotesDemo\alarm3.png" Link="alarm3.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\StickyNotesDemo\Properties\Resources.resx" Link="Properties\Resources.resx" />
+  </ItemGroup>
+</Project>

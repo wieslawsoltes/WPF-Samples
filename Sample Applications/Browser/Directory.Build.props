@@ -1,0 +1,36 @@
+<Project>
+  <PropertyGroup>
+    <UseWPF>true</UseWPF>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <RunAOTCompilation Condition="'$(RunAOTCompilation)' == ''">true</RunAOTCompilation>
+    <PublishTrimmed Condition="'$(PublishTrimmed)' == ''">true</PublishTrimmed>
+    <TrimMode Condition="'$(TrimMode)' == ''">partial</TrimMode>
+    <WasmEnableSIMD>true</WasmEnableSIMD>
+    <WasmEnableExceptionHandling>false</WasmEnableExceptionHandling>
+    <WasmNativeStrip>true</WasmNativeStrip>
+    <CompressionEnabled>false</CompressionEnabled>
+    <WasmFingerprintAssets>false</WasmFingerprintAssets>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <NuGetAudit>false</NuGetAudit>
+    <NoWarn>$(NoWarn);WPF0001;CS0618;CS0168;CS0219;CS0414;CS0649;CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625;IL2026;IL2072;IL2075;IL2104</NoWarn>
+    <LibreWpfBrowserEmbedContentToVfs>true</LibreWpfBrowserEmbedContentToVfs>
+    <StartupObject>LibreWpfSampleBrowser.BrowserEntry</StartupObject>
+    <DefineConstants>$(DefineConstants);LIBREWPF;LIBREWPF_BACKEND_FERROUI;LIBREWPF_BROWSER</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Shared\FerroWpfBrowserEntry.cs" Link="BrowserHost\FerroWpfBrowserEntry.cs" />
+    <Compile Include="BrowserBootstrap.cs" Condition="Exists('BrowserBootstrap.cs')" />
+    <Content Include="$(MSBuildThisFileDirectory)Shared\wwwroot\index.html" Link="wwwroot\index.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(MSBuildThisFileDirectory)Shared\wwwroot\main.js" Link="wwwroot\main.js" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(MSBuildThisFileDirectory)Shared\wwwroot\ferro-wpf-browser.mjs" Link="wwwroot\ferro-wpf-browser.mjs" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <WasmExtraFilesToDeploy Include="$(MSBuildThisFileDirectory)Shared\wwwroot\index.html" TargetPath="index.html" />
+    <WasmExtraFilesToDeploy Include="$(MSBuildThisFileDirectory)Shared\wwwroot\main.js" TargetPath="main.js" />
+    <WasmExtraFilesToDeploy Include="$(MSBuildThisFileDirectory)Shared\wwwroot\ferro-wpf-browser.mjs" TargetPath="ferro-wpf-browser.mjs" />
+    <TrimmerRootAssembly Include="$(AssemblyName)" />
+  </ItemGroup>
+</Project>

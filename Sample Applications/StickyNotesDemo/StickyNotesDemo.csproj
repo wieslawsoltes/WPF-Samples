@@ -1,8 +1,8 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="LibreWPF.Sdk/0.1.0-preview.76">
   <PropertyGroup>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <UseWpf>true</UseWpf>
-    <UseWindowsForms>true</UseWindowsForms>
+    <LibreWpfBackend>FerroUI</LibreWpfBackend>
     <EnableDefaultItems>false</EnableDefaultItems>
   </PropertyGroup>
   <PropertyGroup>
@@ -41,7 +41,6 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="NativeMethods.cs" />
     <Compile Include="PropNames.cs" />
     <Compile Include="Window2.cs" />
     <Page Include="MainWindow.xaml">
@@ -55,9 +54,6 @@
     <Compile Include="Dialog.cs" />
     <Compile Include="Email.cs" />
     <Compile Include="EmailDialog.cs" />
-    <Compile Include="Splash.cs">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="MailSettingsDialog.cs" />
     <Compile Include="MainWindow.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>

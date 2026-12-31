@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>WPF Sample Applications — LibreWPF + FerroUI (WebAssembly AOT)</title>
+  <meta name="description" content="Explore all 22 official Microsoft WPF Sample Applications running live in your browser via LibreWPF, FerroUI, and .NET 10 WebAssembly AOT." />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('librewpf-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#samples">Skip to sample applications</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">LW</span>
+        <span class="brand-text">
+          <strong>LibreWPF</strong>
+          <span class="brand-sub">WPF Samples &middot; WASM AOT</span>
+        </span>
+      </a>
+
+      <nav class="repo-nav" aria-label="Project repositories">
+        <a class="nav-pill" href="https://github.com/wieslawsoltes/LibreWPF" target="_blank" rel="noopener noreferrer">
+          LibreWPF
+        </a>
+        <a class="nav-pill" href="https://github.com/wieslawsoltes/ProGPU" target="_blank" rel="noopener noreferrer">
+          ProGPU
+        </a>
+        <a class="nav-pill" href="https://github.com/wieslawsoltes/FerroUI" target="_blank" rel="noopener noreferrer">
+          FerroUI
+        </a>
+        <a class="nav-pill nav-pill--subtle" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications" target="_blank" rel="noopener noreferrer">
+          Source
+        </a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme" title="Toggle light/dark theme">
+          <span class="theme-icon theme-icon--sun" aria-hidden="true">&#9728;</span>
+          <span class="theme-icon theme-icon--moon" aria-hidden="true">&#9790;</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Cross-Platform .NET 10 WPF &middot; Zero Windows Dependencies</p>
+          <h1>22 Official WPF Sample Applications, Live in WebAssembly AOT</h1>
+          <p class="lead">
+            Every sample from Microsoft&rsquo;s <code>WPF-Samples/Sample Applications</code> runs directly in your browser using
+            <a href="https://github.com/wieslawsoltes/LibreWPF" target="_blank" rel="noopener noreferrer">LibreWPF</a>,
+            <a href="https://github.com/wieslawsoltes/FerroUI" target="_blank" rel="noopener noreferrer">FerroUI</a>&rsquo;s retained compositor &amp; Vello renderer,
+            and <a href="https://github.com/wieslawsoltes/ProGPU" target="_blank" rel="noopener noreferrer">ProGPU</a>&rsquo;s runtime packaging &mdash;
+            compiled in Release with .NET 10 WASM AOT &amp; IL trimming.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="./WPFGallery/">
+              Launch WPF Gallery <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="btn btn--secondary" href="#samples">
+              Browse All 22 Samples
+            </a>
+          </div>
+        </div>
+
+        <dl class="hero-stats" aria-label="Build highlights">
+          <div class="stat-card">
+            <dt>Verified Samples</dt>
+            <dd>22 / 22</dd>
+          </div>
+          <div class="stat-card">
+            <dt>Compilation</dt>
+            <dd>Release AOT</dd>
+          </div>
+          <div class="stat-card">
+            <dt>Trimming</dt>
+            <dd>IL Trimmed</dd>
+          </div>
+          <div class="stat-card">
+            <dt>Engine Stack</dt>
+            <dd>FerroUI + Vello</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="samples" class="catalog" aria-labelledby="catalog-heading">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div class="catalog-title-row">
+            <h2 id="catalog-heading">Sample Applications</h2>
+            <p class="catalog-count" aria-live="polite">
+              Showing <strong id="visible-count">22</strong> of 22 apps
+            </p>
+          </div>
+
+          <div class="controls-row">
+            <div class="filter-group" role="group" aria-label="Filter samples by category">
+              <button class="filter-pill is-active" type="button" data-category="all" aria-pressed="true">All <span class="pill-count">22</span></button>
+              <button class="filter-pill" type="button" data-category="controls" aria-pressed="false">UI &amp; Controls <span class="pill-count">6</span></button>
+              <button class="filter-pill" type="button" data-category="3d" aria-pressed="false">3D &amp; Animation <span class="pill-count">5</span></button>
+              <button class="filter-pill" type="button" data-category="graphics" aria-pressed="false">Graphics &amp; Ink <span class="pill-count">4</span></button>
+              <button class="filter-pill" type="button" data-category="media" aria-pressed="false">Media &amp; Photos <span class="pill-count">4</span></button>
+              <button class="filter-pill" type="button" data-category="data" aria-pressed="false">Data &amp; Documents <span class="pill-count">3</span></button>
+            </div>
+
+            <label class="search-field">
+              <span class="sr-only">Search samples</span>
+              <input id="sample-search" type="search" placeholder="Search samples, controls, features&hellip;" autocomplete="off" />
+            </label>
+          </div>
+        </div>
+
+        <ul id="sample-grid" class="sample-grid" aria-label="WPF sample applications">
+          <!-- Populated statically below for zero-JS SSR accessibility & enhanced by app.js -->
+          <li class="grid-item" data-category="controls" data-search="wpfgallery fluent gallery controls modern navigation mvvm">
+            <article class="card" style="view-transition-name: card-wpfgallery">
+              <div class="card-media">
+                <img src="./screenshots/WPFGallery.png" alt="WPFGallery running in LibreWPF WebAssembly AOT" width="640" height="450" fetchpriority="high" decoding="async" />
+                <span class="card-badge">Featured &middot; Fluent UI</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">UI &amp; Controls</span></div>
+                <h3 class="card-title"><a class="card-link" href="./WPFGallery/">WPFGallery</a></h3>
+                <p class="card-desc">Modern Fluent Design showcase featuring navigation views, buttons, collections, dialogs, typography, and theming.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/WPFGallery" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="controls" data-search="calculatordemo calculator buttons grid math memory">
+            <article class="card" style="view-transition-name: card-calculatordemo">
+              <div class="card-media">
+                <img src="./screenshots/CalculatorDemo.png" alt="CalculatorDemo running in LibreWPF WebAssembly AOT" width="640" height="450" fetchpriority="high" decoding="async" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">UI &amp; Controls</span></div>
+                <h3 class="card-title"><a class="card-link" href="./CalculatorDemo/">CalculatorDemo</a></h3>
+                <p class="card-desc">Classic desktop calculator with grid layout, styled buttons, live paper tape, and full arithmetic/memory operations.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/CalculatorDemo" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="3d" data-search="photoflipperdemo viewport3d 3d perspective texture animation statue">
+            <article class="card" style="view-transition-name: card-photoflipperdemo">
+              <div class="card-media">
+                <img src="./screenshots/PhotoFlipperDemo.png" alt="PhotoFlipperDemo running in LibreWPF WebAssembly AOT" width="640" height="450" fetchpriority="high" decoding="async" />
+                <span class="card-badge">Viewport3D</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">3D &amp; Animation</span></div>
+                <h3 class="card-title"><a class="card-link" href="./PhotoFlipperDemo/">PhotoFlipperDemo</a></h3>
+                <p class="card-desc">Hardware-accurate 3D split-flap photo carousel using perspective camera, textured meshes, and storyboard rotation.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/PhotoFlipperDemo" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="media" data-search="photoviewerdemo exif jpeg metadata thumbnails gallery zoom">
+            <article class="card" style="view-transition-name: card-photoviewerdemo">
+              <div class="card-media">
+                <img src="./screenshots/PhotoViewerDemo.png" alt="PhotoViewerDemo running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+                <span class="card-badge">EXIF + Thumbnails</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">Media &amp; Photos</span></div>
+                <h3 class="card-title"><a class="card-link" href="./PhotoViewerDemo/">PhotoViewerDemo</a></h3>
+                <p class="card-desc">Photo browser displaying embedded JPEG EXIF thumbnails and real camera metadata (model, aperture, ISO, exposure).</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/PhotoViewerDemo" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="media" data-search="photostoredemo shopping cart print templates photos datatemplate">
+            <article class="card" style="view-transition-name: card-photostoredemo">
+              <div class="card-media">
+                <img src="./screenshots/PhotoStoreDemo.png" alt="PhotoStoreDemo running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">Media &amp; Photos</span></div>
+                <h3 class="card-title"><a class="card-link" href="./PhotoStoreDemo/">PhotoStoreDemo</a></h3>
+                <p class="card-desc">Interactive photo print ordering showcase with tilted photo cards, print type selector, and live shopping cart.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/PhotoStoreDemo" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="graphics" data-search="dropshadow inkcanvas strokes visualbrush highlighter">
+            <article class="card" style="view-transition-name: card-dropshadow">
+              <div class="card-media">
+                <img src="./screenshots/DropShadow.png" alt="DropShadow running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+                <span class="card-badge">InkCanvas + VisualBrush</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">Graphics &amp; Ink</span></div>
+                <h3 class="card-title"><a class="card-link" href="./DropShadow/">DropShadow</a></h3>
+                <p class="card-desc">Interactive InkCanvas drawing surface with real-time live VisualBrush drop shadow rendering behind ISF strokes.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/DropShadow" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="3d" data-search="cubeanimationdemo viewport3d 3d cube animation translucent">
+            <article class="card" style="view-transition-name: card-cubeanimationdemo">
+              <div class="card-media">
+                <img src="./screenshots/CubeAnimationDemo.png" alt="CubeAnimationDemo running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+                <span class="card-badge">Viewport3D</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">3D &amp; Animation</span></div>
+                <h3 class="card-title"><a class="card-link" href="./CubeAnimationDemo/">CubeAnimationDemo</a></h3>
+                <p class="card-desc">Nested translucent 3D cube lattice rendered via Viewport3D with alpha-blended diffuse meshes and storyboard motion.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/CubeAnimationDemo" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="3d" data-search="particlesdemo viewport3d 3d particles physics fps fountain">
+            <article class="card" style="view-transition-name: card-particlesdemo">
+              <div class="card-media">
+                <img src="./screenshots/ParticlesDemo.png" alt="ParticlesDemo running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+                <span class="card-badge">Viewport3D</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">3D &amp; Animation</span></div>
+                <h3 class="card-title"><a class="card-link" href="./ParticlesDemo/">ParticlesDemo</a></h3>
+                <p class="card-desc">Real-time 3D billboard particle fountain simulating hundreds of glowing fire &amp; spark particles with live FPS readout.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/ParticlesDemo" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="3d" data-search="hexspheredemo viewport3d 3d sphere radial gradient animation">
+            <article class="card" style="view-transition-name: card-hexspheredemo">
+              <div class="card-media">
+                <img src="./screenshots/HexSphereDemo.png" alt="HexSphereDemo running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+                <span class="card-badge">Viewport3D</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">3D &amp; Animation</span></div>
+                <h3 class="card-title"><a class="card-link" href="./HexSphereDemo/">HexSphereDemo</a></h3>
+                <p class="card-desc">Glowing radial-gradient sphere backed by a 3D geodesic hex-tile mesh that animates on trigger.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/HexSphereDemo" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="graphics" data-search="graphingcalculatordemo math plot 2d 3d graph functions">
+            <article class="card" style="view-transition-name: card-graphingcalculatordemo">
+              <div class="card-media">
+                <img src="./screenshots/GraphingCalculatorDemo.png" alt="GraphingCalculatorDemo running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">Graphics &amp; Ink</span></div>
+                <h3 class="card-title"><a class="card-link" href="./GraphingCalculatorDemo/">GraphingCalculatorDemo</a></h3>
+                <p class="card-desc">2D/3D mathematical function plotter with expression parser, interactive axes, zoom controls, and custom vector curves.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/GraphingCalculatorDemo" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="graphics" data-search="geometrydesignerdemo vector bezier visualbrush tilemode xaml">
+            <article class="card" style="view-transition-name: card-geometrydesignerdemo">
+              <div class="card-media">
+                <img src="./screenshots/GeometryDesignerDemo.png" alt="GeometryDesignerDemo running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+                <span class="card-badge">Tiled VisualBrush</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">Graphics &amp; Ink</span></div>
+                <h3 class="card-title"><a class="card-link" href="./GeometryDesignerDemo/">GeometryDesignerDemo</a></h3>
+                <p class="card-desc">Interactive WPF Geometry builder with tiled VisualBrush watermark, animated grid brush, and live XAML generation.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/GeometryDesignerDemo" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="data" data-search="expenseit xml xmldataprovider combobox commands validation forms">
+            <article class="card" style="view-transition-name: card-expenseit">
+              <div class="card-media">
+                <img src="./screenshots/ExpenseIt.png" alt="ExpenseIt running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+                <span class="card-badge">XML DataBinding</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">Data &amp; Documents</span></div>
+                <h3 class="card-title"><a class="card-link" href="./ExpenseIt/">ExpenseIt</a></h3>
+                <p class="card-desc">Line-of-business expense reporting app demonstrating XmlDataProvider XPath bindings, validation rules, and RoutedUICommands.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/ExpenseIt" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="data" data-search="databindingdemo auction sorting grouping filtering collectionviewsource">
+            <article class="card" style="view-transition-name: card-databindingdemo">
+              <div class="card-media">
+                <img src="./screenshots/DataBindingDemo.png" alt="DataBindingDemo running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">Data &amp; Documents</span></div>
+                <h3 class="card-title"><a class="card-link" href="./DataBindingDemo/">DataBindingDemo</a></h3>
+                <p class="card-desc">Auction listing viewer showcasing CollectionViewSource grouping, filtering, multi-key sorting, and DataTemplateSelectors.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/DataBindingDemo" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="controls" data-search="customcombobox combobox custom template movies cards">
+            <article class="card" style="view-transition-name: card-customcombobox">
+              <div class="card-media">
+                <img src="./screenshots/CustomComboBox.png" alt="CustomComboBox running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">UI &amp; Controls</span></div>
+                <h3 class="card-title"><a class="card-link" href="./CustomComboBox/">CustomComboBox</a></h3>
+                <p class="card-desc">Richly templated dark-theme ComboBox with custom item layouts, posters, ratings, and popup styling.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/CustomComboBox" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="controls" data-search="fontdialog typography fonts chooser typeface preview">
+            <article class="card" style="view-transition-name: card-fontdialog">
+              <div class="card-media">
+                <img src="./screenshots/FontDialog.png" alt="FontDialog running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">UI &amp; Controls</span></div>
+                <h3 class="card-title"><a class="card-link" href="./FontDialog/">FontDialog</a></h3>
+                <p class="card-desc">Full WPF font chooser dialog inspecting available families, weights, stretches, decorations, and live text previews.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/FontDialog" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="controls" data-search="editingexaminerdemo richtextbox flowdocument selection text">
+            <article class="card" style="view-transition-name: card-editingexaminerdemo">
+              <div class="card-media">
+                <img src="./screenshots/EditingExaminerDemo.png" alt="EditingExaminerDemo running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">UI &amp; Controls</span></div>
+                <h3 class="card-title"><a class="card-link" href="./EditingExaminerDemo/">EditingExaminerDemo</a></h3>
+                <p class="card-desc">RichTextBox &amp; FlowDocument inspector displaying live document XAML, text tree structure, and selection state.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/EditingExaminerDemo" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="data" data-search="htmltoxamldemo converter parser html xaml flowdocument">
+            <article class="card" style="view-transition-name: card-htmltoxamldemo">
+              <div class="card-media">
+                <img src="./screenshots/HtmlToXamlDemo.png" alt="HtmlToXamlDemo running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">Data &amp; Documents</span></div>
+                <h3 class="card-title"><a class="card-link" href="./HtmlToXamlDemo/">HtmlToXamlDemo</a></h3>
+                <p class="card-desc">Bidirectional HTML-to-FlowDocument XAML converter with side-by-side markup editor and instant conversion.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/HtmlToXamlDemo" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="3d" data-search="layouttransitionsdemo layout animation panel transitions storyboard">
+            <article class="card" style="view-transition-name: card-layouttransitionsdemo">
+              <div class="card-media">
+                <img src="./screenshots/LayoutTransitionsDemo.png" alt="LayoutTransitionsDemo running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">3D &amp; Animation</span></div>
+                <h3 class="card-title"><a class="card-link" href="./LayoutTransitionsDemo/">LayoutTransitionsDemo</a></h3>
+                <p class="card-desc">Smooth animated layout-to-layout transitions between StackPanel, WrapPanel, and DockPanel containers.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/LayoutTransitionsDemo" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="graphics" data-search="concentricringsdemo drawingvisual animation rings vector">
+            <article class="card" style="view-transition-name: card-concentricringsdemo">
+              <div class="card-media">
+                <img src="./screenshots/ConcentricRingsDemo.png" alt="ConcentricRingsDemo running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">Graphics &amp; Ink</span></div>
+                <h3 class="card-title"><a class="card-link" href="./ConcentricRingsDemo/">ConcentricRingsDemo</a></h3>
+                <p class="card-desc">Pulsing concentric vector rings driven by animated DrawingVisual ellipses and opacity/color storyboards.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/ConcentricRingsDemo" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="media" data-search="slidepuzzledemo game puzzle tiles visualbrush interactive">
+            <article class="card" style="view-transition-name: card-slidepuzzledemo">
+              <div class="card-media">
+                <img src="./screenshots/SlidePuzzleDemo.png" alt="SlidePuzzleDemo running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">Media &amp; Photos</span></div>
+                <h3 class="card-title"><a class="card-link" href="./SlidePuzzleDemo/">SlidePuzzleDemo</a></h3>
+                <p class="card-desc">Classic sliding tile puzzle using cropped image tiles, smooth animations, and configurable board sizes.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/SlidePuzzleDemo" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="media" data-search="videoviewerdemo mediaelement video playlist glossy">
+            <article class="card" style="view-transition-name: card-videoviewerdemo">
+              <div class="card-media">
+                <img src="./screenshots/VideoViewerDemo.png" alt="VideoViewerDemo running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">Media &amp; Photos</span></div>
+                <h3 class="card-title"><a class="card-link" href="./VideoViewerDemo/">VideoViewerDemo</a></h3>
+                <p class="card-desc">Media browser with glossy styled ListBox video selector, custom item triggers, and portable MediaElement hosting.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/VideoViewerDemo" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="grid-item" data-category="controls" data-search="stickynotesdemo notes multi-window overlay popup desktop">
+            <article class="card" style="view-transition-name: card-stickynotesdemo">
+              <div class="card-media">
+                <img src="./screenshots/StickyNotesDemo.png" alt="StickyNotesDemo running in LibreWPF WebAssembly AOT" width="640" height="450" loading="lazy" decoding="async" />
+                <span class="card-badge">Multi-Window</span>
+              </div>
+              <div class="card-body">
+                <div class="card-meta"><span class="cat-tag">UI &amp; Controls</span></div>
+                <h3 class="card-title"><a class="card-link" href="./StickyNotesDemo/">StickyNotesDemo</a></h3>
+                <p class="card-desc">Floating sticky notes launcher demonstrating multi-window overlay compositing and input routing in Browser WASM.</p>
+                <div class="card-footer">
+                  <span class="launch-cta">Launch Live <span aria-hidden="true">&rarr;</span></span>
+                  <a class="source-link" href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications/StickyNotesDemo" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+
+        <p id="empty-state" class="empty-state" hidden>
+          No samples match your current filter. <button id="reset-filters" type="button" class="link-button">Reset filters</button>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>LibreWPF + FerroUI Showcase</strong>
+        <p>Open-source cross-platform .NET 10 WPF running on Windows, Linux, macOS, Android, iOS, and Browser WebAssembly.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/wieslawsoltes/LibreWPF" target="_blank" rel="noopener noreferrer">LibreWPF on GitHub</a></li>
+        <li><a href="https://github.com/wieslawsoltes/ProGPU" target="_blank" rel="noopener noreferrer">ProGPU on GitHub</a></li>
+        <li><a href="https://github.com/wieslawsoltes/FerroUI" target="_blank" rel="noopener noreferrer">FerroUI on GitHub</a></li>
+        <li><a href="https://github.com/wieslawsoltes/WPF-Samples/tree/librewpf-wpfgallery/Sample%20Applications" target="_blank" rel="noopener noreferrer">WPF-Samples Branch</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -44,7 +45,16 @@ namespace PhotoStoreDemo
 #endif
 
             Photos = (PhotoList) (Application.Current.Resources["Photos"] as ObjectDataProvider)?.Data;
-            Photos.Path = "..\\..\\..\\Photos";
+            string photosDir = Path.Combine(Environment.CurrentDirectory, "Photos");
+            if (!Directory.Exists(photosDir))
+            {
+                photosDir = Path.Combine(AppContext.BaseDirectory, "Photos");
+            }
+            if (!Directory.Exists(photosDir))
+            {
+                photosDir = Path.Combine("..", "..", "..", "Photos");
+            }
+            Photos.Path = photosDir;
             ShoppingCart = (PrintList) (Application.Current.Resources["ShoppingCart"] as ObjectDataProvider)?.Data;
         }
 

@@ -33,17 +33,30 @@ namespace VideoViewerDemo
         {
             set
             {
-                // Don't set path if directory is invalid
-                if (!System.IO.Directory.Exists(value))
+                string resolved = value;
+                if (!System.IO.Directory.Exists(resolved))
                 {
-                    MessageBox.Show("No Such Directory");
+                    string trimmed = value.TrimStart('.', '/', '\\');
+                    string candidate = System.IO.Path.Combine(System.AppContext.BaseDirectory, trimmed);
+                    if (System.IO.Directory.Exists(candidate))
+                    {
+                        resolved = candidate;
+                    }
+                    else
+                    {
+                        if (!System.OperatingSystem.IsBrowser())
+                        {
+                            MessageBox.Show("No Such Directory");
+                        }
+                        return;
+                    }
                 }
 
-                _directory = new DirectoryInfo(value);
+                _directory = new DirectoryInfo(resolved);
 
                 Update();
             }
-            get { return _directory.FullName; }
+            get { return _directory?.FullName ?? string.Empty; }
         }
 
         private void Update()

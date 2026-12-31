@@ -1,0 +1,32 @@
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.76">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>CustomComboBox</RootNamespace>
+    <AssemblyName>CustomComboBox</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="..\..\CustomComboBox\App.xaml" Link="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="..\..\CustomComboBox\MainWindow.xaml" Link="MainWindow.xaml" />
+    <Page Include="..\..\CustomComboBox\Styles.xaml" Link="Styles.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\CustomComboBox\App.xaml.cs" Link="App.xaml.cs" />
+    <Compile Include="..\..\CustomComboBox\DropList.cs" Link="DropList.cs" />
+    <Compile Include="..\..\CustomComboBox\ExpandableToggleButton.cs" Link="ExpandableToggleButton.cs" />
+    <Compile Include="..\..\CustomComboBox\MainWindow.xaml.cs" Link="MainWindow.xaml.cs" />
+    <Compile Include="..\..\CustomComboBox\MainWindowViewModel.cs" Link="MainWindowViewModel.cs" />
+    <Compile Include="..\..\CustomComboBox\Movie.cs" Link="Movie.cs" />
+    <Compile Include="..\..\CustomComboBox\Converters\StringToStringAndColorConverter.cs" Link="Converters\StringToStringAndColorConverter.cs" />
+    <Compile Include="..\..\CustomComboBox\Properties\Resources.Designer.cs" Link="Properties\Resources.Designer.cs" />
+    <Compile Include="..\..\CustomComboBox\Properties\Settings.Designer.cs" Link="Properties\Settings.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\CustomComboBox\Properties\Resources.resx" Link="Properties\Resources.resx" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,33 @@
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.76">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>FontDialog</RootNamespace>
+    <AssemblyName>FontDialog</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="..\..\FontDialog\App.xaml" Link="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="..\..\FontDialog\FontChooser.xaml" Link="FontChooser.xaml" />
+    <Page Include="..\..\FontDialog\MainWindow.xaml" Link="MainWindow.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\FontDialog\FontChooser.cs" Link="FontChooser.cs" />
+    <Compile Include="..\..\FontDialog\App.cs" Link="App.cs" />
+    <Compile Include="..\..\FontDialog\FontFamilyListItem.cs" Link="FontFamilyListItem.cs" />
+    <Compile Include="..\..\FontDialog\FontSizeListItem.cs" Link="FontSizeListItem.cs" />
+    <Compile Include="..\..\FontDialog\MainWindow.cs" Link="MainWindow.cs" />
+    <Compile Include="..\..\FontDialog\NameDictionaryHelper.cs" Link="NameDictionaryHelper.cs" />
+    <Compile Include="..\..\FontDialog\TypefaceListItem.cs" Link="TypefaceListItem.cs" />
+    <Compile Include="..\..\FontDialog\TypographicFeatureListItem.cs" Link="TypographicFeatureListItem.cs" />
+    <Compile Include="..\..\FontDialog\Properties\Resources.Designer.cs" Link="Properties\Resources.Designer.cs" />
+    <Compile Include="..\..\FontDialog\Properties\Settings.Designer.cs" Link="Properties\Settings.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\FontDialog\Properties\Resources.resx" Link="Properties\Resources.resx" />
+  </ItemGroup>
+</Project>

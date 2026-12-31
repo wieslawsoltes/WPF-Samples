@@ -297,7 +297,7 @@ namespace PhotoViewerDemo
 
         private object QueryMetadata(string query)
         {
-            if (_metadata.ContainsQuery(query))
+            if (_metadata != null && _metadata.ContainsQuery(query))
                 return _metadata.GetQuery(query);
             return null;
         }

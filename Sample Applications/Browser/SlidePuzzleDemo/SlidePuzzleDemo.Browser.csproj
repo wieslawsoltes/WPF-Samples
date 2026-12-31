@@ -1,0 +1,48 @@
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.76">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>SlidePuzzleDemo</RootNamespace>
+    <AssemblyName>SlidePuzzleDemo</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="..\..\SlidePuzzleDemo\App.xaml" Link="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="..\..\SlidePuzzleDemo\Document.xaml" Link="Document.xaml" />
+    <Page Include="..\..\SlidePuzzleDemo\FormContent.xaml" Link="FormContent.xaml" />
+    <Page Include="..\..\SlidePuzzleDemo\Puzzle.xaml" Link="Puzzle.xaml" />
+    <Page Include="..\..\SlidePuzzleDemo\PuzzleGrid.xaml" Link="PuzzleGrid.xaml" />
+    <Page Include="..\..\SlidePuzzleDemo\SpinningCube.xaml" Link="SpinningCube.xaml" />
+    <Page Include="..\..\SlidePuzzleDemo\VectorContent.xaml" Link="VectorContent.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\SlidePuzzleDemo\App.cs" Link="App.cs" />
+    <Compile Include="..\..\SlidePuzzleDemo\Document.cs" Link="Document.cs" />
+    <Compile Include="..\..\SlidePuzzleDemo\FormContent.cs" Link="FormContent.cs" />
+    <Compile Include="..\..\SlidePuzzleDemo\MoveStatus.cs" Link="MoveStatus.cs" />
+    <Compile Include="..\..\SlidePuzzleDemo\Puzzle.cs" Link="Puzzle.cs" />
+    <Compile Include="..\..\SlidePuzzleDemo\PuzzleCell.cs" Link="PuzzleCell.cs" />
+    <Compile Include="..\..\SlidePuzzleDemo\PuzzleGrid.cs" Link="PuzzleGrid.cs" />
+    <Compile Include="..\..\SlidePuzzleDemo\PuzzleLogic.cs" Link="PuzzleLogic.cs" />
+    <Compile Include="..\..\SlidePuzzleDemo\SpinningCube.cs" Link="SpinningCube.cs" />
+    <Compile Include="..\..\SlidePuzzleDemo\VectorContent.cs" Link="VectorContent.cs" />
+    <Compile Include="..\..\SlidePuzzleDemo\Properties\Resources.Designer.cs" Link="Properties\Resources.Designer.cs" />
+    <Compile Include="..\..\SlidePuzzleDemo\Properties\Settings.Designer.cs" Link="Properties\Settings.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="..\..\SlidePuzzleDemo\flower.jpg" Link="flower.jpg" />
+    <Resource Include="..\..\SlidePuzzleDemo\table-bowl.jpg" Link="table-bowl.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\SlidePuzzleDemo\intro.wmv" Link="intro.wmv" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\SlidePuzzleDemo\Properties\Resources.resx" Link="Properties\Resources.resx" />
+  </ItemGroup>
+</Project>

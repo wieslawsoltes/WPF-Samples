@@ -1,0 +1,36 @@
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.76">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>PhotoFlipperDemo</RootNamespace>
+    <AssemblyName>PhotoFlipperDemo</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="..\..\PhotoFlipperDemo\App.xaml" Link="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="..\..\PhotoFlipperDemo\MainWindow.xaml" Link="MainWindow.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\PhotoFlipperDemo\TrackBall.cs" Link="TrackBall.cs" />
+    <Compile Include="..\..\PhotoFlipperDemo\App.cs" Link="App.cs" />
+    <Compile Include="..\..\PhotoFlipperDemo\MainWindow.cs" Link="MainWindow.cs" />
+    <Compile Include="..\..\PhotoFlipperDemo\Properties\Resources.Designer.cs" Link="Properties\Resources.Designer.cs" />
+    <Compile Include="..\..\PhotoFlipperDemo\Properties\Settings.Designer.cs" Link="Properties\Settings.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="..\..\PhotoFlipperDemo\Images\pic_011.png" Link="Images\pic_011.png" />
+    <Resource Include="..\..\PhotoFlipperDemo\Images\pic_012.png" Link="Images\pic_012.png" />
+    <Resource Include="..\..\PhotoFlipperDemo\Images\pic_013.png" Link="Images\pic_013.png" />
+    <Resource Include="..\..\PhotoFlipperDemo\Images\pic_014.png" Link="Images\pic_014.png" />
+    <Resource Include="..\..\PhotoFlipperDemo\Images\pic_015.png" Link="Images\pic_015.png" />
+    <Resource Include="..\..\PhotoFlipperDemo\Images\pic_016.png" Link="Images\pic_016.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\PhotoFlipperDemo\Properties\Resources.resx" Link="Properties\Resources.resx" />
+  </ItemGroup>
+</Project>

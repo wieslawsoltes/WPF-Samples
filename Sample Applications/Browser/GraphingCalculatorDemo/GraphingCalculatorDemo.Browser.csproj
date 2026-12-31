@@ -1,0 +1,63 @@
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.76">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>GraphingCalculatorDemo</RootNamespace>
+    <AssemblyName>GraphingCalculatorDemo</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="..\..\GraphingCalculatorDemo\App.xaml" Link="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="..\..\GraphingCalculatorDemo\MainWindow.xaml" Link="MainWindow.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\AddExpression.cs" Link="Parser\AddExpression.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\BinaryExpression.cs" Link="Parser\BinaryExpression.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\CannotDifferentiateException.cs" Link="Parser\CannotDifferentiateException.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\Cone.cs" Link="Parser\Cone.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\ConstantExpression.cs" Link="Parser\ConstantExpression.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\CosineExpression.cs" Link="Parser\CosineExpression.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\DivExpression.cs" Link="Parser\DivExpression.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\Ellipsoid.cs" Link="Parser\Ellipsoid.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\ExpExpression.cs" Link="Parser\ExpExpression.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\FunctionMesh.cs" Link="Parser\FunctionMesh.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\FunctionParser.cs" Link="Parser\FunctionParser.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\FunctionParserException.cs" Link="Parser\FunctionParserException.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\FunctionWireframeModel.cs" Link="Parser\FunctionWireframeModel.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\Horn.cs" Link="Parser\Horn.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\IExpression.cs" Link="Parser\IExpression.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\InvalidExpressionException.cs" Link="Parser\InvalidExpressionException.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\InvalidSyntaxException.cs" Link="Parser\InvalidSyntaxException.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\MultExpression.cs" Link="Parser\MultExpression.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\NegateExpression.cs" Link="Parser\NegateExpression.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\OutOfTokensException.cs" Link="Parser\OutOfTokensException.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\PlaneXY.cs" Link="Parser\PlaneXY.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\SineExpression.cs" Link="Parser\SineExpression.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\Sphere.cs" Link="Parser\Sphere.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\SubExpression.cs" Link="Parser\SubExpression.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\TangentExpression.cs" Link="Parser\TangentExpression.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\Token.cs" Link="Parser\Token.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\TokenSet.cs" Link="Parser\TokenSet.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\TokenType.cs" Link="Parser\TokenType.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\Tokenizer.cs" Link="Parser\Tokenizer.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\TrailingTokensException.cs" Link="Parser\TrailingTokensException.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\UnaryExpression.cs" Link="Parser\UnaryExpression.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\UndefinedVariableException.cs" Link="Parser\UndefinedVariableException.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\UnexpectedBehaviorException.cs" Link="Parser\UnexpectedBehaviorException.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Parser\VariableExpression.cs" Link="Parser\VariableExpression.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\App.cs" Link="App.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\DrawAxisHelper.cs" Link="DrawAxisHelper.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\MainWindow.cs" Link="MainWindow.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Settings.cs" Link="Settings.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\TrackBall.cs" Link="TrackBall.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Properties\Resources.Designer.cs" Link="Properties\Resources.Designer.cs" />
+    <Compile Include="..\..\GraphingCalculatorDemo\Properties\Settings.Designer.cs" Link="Properties\Settings.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\GraphingCalculatorDemo\Properties\Resources.resx" Link="Properties\Resources.resx" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,45 @@
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.76">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>ExpenseIt9</RootNamespace>
+    <AssemblyName>ExpenseIt9</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Include="..\..\ExpenseIt\ExpenseItDemo\App.xaml" Link="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="..\..\ExpenseIt\ExpenseItDemo\CreateExpenseReportDialogBox.xaml" Link="CreateExpenseReportDialogBox.xaml" />
+    <Page Include="..\..\ExpenseIt\ExpenseItDemo\MainWindow.xaml" Link="MainWindow.xaml" />
+    <Page Include="..\..\ExpenseIt\ExpenseItDemo\Styles.xaml" Link="Styles.xaml" />
+    <Page Include="..\..\ExpenseIt\ExpenseItDemo\ViewChartWindow.xaml" Link="ViewChartWindow.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\ExpenseIt\ExpenseItDemo\App.cs" Link="App.cs" />
+    <Compile Include="..\..\ExpenseIt\ExpenseItDemo\CreateExpenseReportDialogBox.cs" Link="CreateExpenseReportDialogBox.cs" />
+    <Compile Include="..\..\ExpenseIt\ExpenseItDemo\ExpenseReport.cs" Link="ExpenseReport.cs" />
+    <Compile Include="..\..\ExpenseIt\ExpenseItDemo\LineItem.cs" Link="LineItem.cs" />
+    <Compile Include="..\..\ExpenseIt\ExpenseItDemo\LineItemCollection.cs" Link="LineItemCollection.cs" />
+    <Compile Include="..\..\ExpenseIt\ExpenseItDemo\MainWindow.cs" Link="MainWindow.cs" />
+    <Compile Include="..\..\ExpenseIt\ExpenseItDemo\ViewChartWindow.cs" Link="ViewChartWindow.cs" />
+    <Compile Include="..\..\ExpenseIt\ExpenseItDemo\Properties\Resources.Designer.cs" Link="Properties\Resources.Designer.cs" />
+    <Compile Include="..\..\ExpenseIt\ExpenseItDemo\Properties\Settings.Designer.cs" Link="Properties\Settings.Designer.cs" />
+    <Compile Include="..\..\ExpenseIt\ExpenseItDemo\Validation\EmailValidationrule.cs" Link="Validation\EmailValidationrule.cs" />
+    <Compile Include="..\..\ExpenseIt\ExpenseItDemo\Validation\NumberValidationrule.cs" Link="Validation\NumberValidationrule.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="..\..\ExpenseIt\ExpenseItDemo\Watermark.png" Link="Watermark.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\ExpenseIt\ExpenseItDemo\Properties\Resources.resx" Link="Properties\Resources.resx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\ExpenseIt\EditBoxControlLibrary\EditBoxControlLibrary.csproj" AdditionalProperties="TargetFramework=net10.0;RuntimeIdentifier=" />
+    <TrimmerRootAssembly Include="EditBoxControlLibrary" />
+  </ItemGroup>
+</Project>
