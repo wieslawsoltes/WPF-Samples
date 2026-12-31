@@ -9,7 +9,7 @@
     <PublishTrimmed Condition="'$(PublishTrimmed)' == ''">true</PublishTrimmed>
     <TrimMode Condition="'$(TrimMode)' == ''">partial</TrimMode>
     <WasmEnableSIMD>true</WasmEnableSIMD>
-    <WasmEnableExceptionHandling>false</WasmEnableExceptionHandling>
+    <WasmEnableExceptionHandling>true</WasmEnableExceptionHandling>
     <WasmNativeStrip>true</WasmNativeStrip>
     <CompressionEnabled>false</CompressionEnabled>
     <WasmFingerprintAssets>false</WasmFingerprintAssets>
