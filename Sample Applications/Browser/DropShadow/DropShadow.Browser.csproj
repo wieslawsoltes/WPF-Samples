@@ -1,4 +1,4 @@
-<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.76">
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.77">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>DropShadow</RootNamespace>
