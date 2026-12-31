@@ -1,4 +1,4 @@
-<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.77">
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.78">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>EditingExaminerDemo</RootNamespace>

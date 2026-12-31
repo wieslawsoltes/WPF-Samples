@@ -2,6 +2,7 @@
 using System;
 using System.Runtime.InteropServices.JavaScript;
 using System.Runtime.Versioning;
+using FerroUI.Host.Interop;
 using LibreWPF.FerroUI;
 using LibreWPF.Hosting;
 
@@ -28,12 +29,19 @@ public static partial class BrowserEntry
         {
             s_host = FerroWpfExternalHostSession.AttachOrCreate(
                 LibreWpfWindowBackendKind.Headless,
-                LibreWpfRenderBackendKind.VelloCpu);
+                LibreWpfRenderBackendKind.ProGpu);
 
             uint pw = (uint)Math.Max(1, width);
             uint ph = (uint)Math.Max(1, height);
             float scale = double.IsFinite(dpr) && dpr is > 0.25 and <= 4.0 ? (float)dpr : 1f;
-            s_host.Resize(pw, ph, scale);
+            s_host.AttachSurface(
+                FerroHostRawWindowKind.WebCanvas,
+                FerroHostRawDisplayKind.Web,
+                windowPtr: 1UL,
+                displayPtr: 0UL,
+                physicalWidth: pw,
+                physicalHeight: ph,
+                scaleFactor: scale);
 
             StartSampleApplication();
 
@@ -54,10 +62,19 @@ public static partial class BrowserEntry
     }
 
     [JSExport]
+    public static bool StepFrame(double timestampMs)
+    {
+        if (s_host is null) return false;
+        s_host.StepFrame(timestampMs / 1000.0);
+        return s_host.LastStepPresentedFrame;
+    }
+
+    [JSExport]
     public static byte[] StepAndReadFrame(double timestampMs)
     {
         if (s_host is null) return Array.Empty<byte>();
         s_host.StepFrame(timestampMs / 1000.0);
+        if (!s_host.LastStepPresentedFrame) return Array.Empty<byte>();
         return s_host.ReadFrameRgba(out s_lastW, out s_lastH, out _);
     }
 

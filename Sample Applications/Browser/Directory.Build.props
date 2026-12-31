@@ -11,6 +11,8 @@
     <WasmEnableSIMD>true</WasmEnableSIMD>
     <WasmEnableExceptionHandling>true</WasmEnableExceptionHandling>
     <WasmNativeStrip>true</WasmNativeStrip>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <LibreWpfRenderBackend>ProGpu</LibreWpfRenderBackend>
     <CompressionEnabled>false</CompressionEnabled>
     <WasmFingerprintAssets>false</WasmFingerprintAssets>
     <DebugType>none</DebugType>
@@ -28,9 +30,11 @@
     <Content Include="$(MSBuildThisFileDirectory)Shared\wwwroot\index.html" Link="wwwroot\index.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="$(MSBuildThisFileDirectory)Shared\wwwroot\main.js" Link="wwwroot\main.js" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="$(MSBuildThisFileDirectory)Shared\wwwroot\ferro-wpf-browser.mjs" Link="wwwroot\ferro-wpf-browser.mjs" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(MSBuildThisFileDirectory)Shared\wwwroot\progpu-webgpu-bridge.mjs" Link="wwwroot\progpu-webgpu-bridge.mjs" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <WasmExtraFilesToDeploy Include="$(MSBuildThisFileDirectory)Shared\wwwroot\index.html" TargetPath="index.html" />
     <WasmExtraFilesToDeploy Include="$(MSBuildThisFileDirectory)Shared\wwwroot\main.js" TargetPath="main.js" />
     <WasmExtraFilesToDeploy Include="$(MSBuildThisFileDirectory)Shared\wwwroot\ferro-wpf-browser.mjs" TargetPath="ferro-wpf-browser.mjs" />
+    <WasmExtraFilesToDeploy Include="$(MSBuildThisFileDirectory)Shared\wwwroot\progpu-webgpu-bridge.mjs" TargetPath="progpu-webgpu-bridge.mjs" />
     <TrimmerRootAssembly Include="$(AssemblyName)" />
   </ItemGroup>
 </Project>

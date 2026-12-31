@@ -1,24 +1,26 @@
-<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.77">
+<Project Sdk="LibreWPF.Sdk.WebAssembly/0.1.0-preview.78">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>LibreWpfShowcaseHost</RootNamespace>
     <AssemblyName>LibreWpfShowcaseHost</AssemblyName>
     <Nullable>enable</Nullable>
     <StartupObject>LibreWpfShowcaseHost.BrowserEntry</StartupObject>
-    <WasmInitialHeapSize>201326592</WasmInitialHeapSize>
+    <WasmInitialHeapSize>67108864</WasmInitialHeapSize>
     <EmccCompileOptimizationFlag>-Oz</EmccCompileOptimizationFlag>
     <EmccLinkOptimizationFlag>-Oz</EmccLinkOptimizationFlag>
-    <WasmStripILAfterAOT>true</WasmStripILAfterAOT>
+    <WasmStripILAfterAOT>false</WasmStripILAfterAOT>
     <WasmNativeStrip>true</WasmNativeStrip>
     <WasmEmitSymbolMap>false</WasmEmitSymbolMap>
-    <WasmDeduplication>true</WasmDeduplication>
+    <WasmDedup>false</WasmDedup>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <InvariantTimezone>true</InvariantTimezone>
     <DebuggerSupport>false</DebuggerSupport>
     <EventSourceSupport>false</EventSourceSupport>
     <MetricsSupport>false</MetricsSupport>
     <EnableUnsafeBinaryFormatterSerialization>false</EnableUnsafeBinaryFormatterSerialization>
     <MetadataUpdaterSupport>false</MetadataUpdaterSupport>
-    <LibreWpfBrowserEmbedContentToVfs>true</LibreWpfBrowserEmbedContentToVfs>
+    <LibreWpfBrowserEmbedContentToVfs>false</LibreWpfBrowserEmbedContentToVfs>
+    <LibreWpfRenderBackend>ProGpu</LibreWpfRenderBackend>
     <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
   </PropertyGroup>
 
@@ -57,12 +59,14 @@
     <ProjectReference Include="..\..\WPFGallery\WPFGallery.csproj" AdditionalProperties="$(_ShowcaseLibProps)" />
   </ItemGroup>
 
-  <!-- Stage file-based sample Content into Emscripten VFS (Images/, Photos/, media/, intro.wmv) -->
-  <ItemGroup>
-    <Content Include="..\..\PhotoViewerDemo\Images\*.jpg" Link="Images\%(Filename)%(Extension)" />
-    <Content Include="..\..\PhotoStoreDemo\Photos\*.jpg" Link="Photos\%(Filename)%(Extension)" />
-    <Content Include="..\..\VideoViewerDemo\media\*.wmv" Link="media\%(Filename)%(Extension)" />
-    <Content Include="..\..\SlidePuzzleDemo\intro.wmv" Link="intro.wmv" />
+  <!-- Profile-Guided WASM AOT: AOT-compile every hot method exercised across all 22 samples while
+       keeping dead XPS/Print/Ribbon/XML paths out of dotnet.native.wasm for fast cold browser loads. -->
+  <PropertyGroup Condition="Exists('$(MSBuildThisFileDirectory)wpf-samples.aotprofile') And '$(WasmProfilers)' == ''">
+    <WasmAotProfilePath>$(MSBuildThisFileDirectory)wpf-samples.aotprofile</WasmAotProfilePath>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(WasmProfilers)' != ''">
+    <!-- Preserve Interop/Runtime::DumpAotProfileData only during PGO capture builds -->
+    <TrimmerRootAssembly Include="System.Runtime.InteropServices.JavaScript" />
   </ItemGroup>
 
   <!-- Preserve all 22 sample assemblies and MVVM/XAML runtime helpers under PublishTrimmed=true -->

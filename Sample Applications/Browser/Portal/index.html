@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='21' font-family='system-ui,sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3ELW%3C/text%3E%3C/svg%3E" />
-  <title>WPF Sample Applications — LibreWPF + FerroUI (WebAssembly AOT)</title>
-  <meta name="description" content="Explore all 22 official Microsoft WPF Sample Applications running live in your browser via LibreWPF, FerroUI, and .NET 10 WebAssembly AOT." />
+  <title>WPF Sample Applications — LibreWPF + FerroUI + ProGPU (WebAssembly AOT)</title>
+  <meta name="description" content="Explore all 22 official Microsoft WPF Sample Applications running live in your browser via LibreWPF, FerroUI, ProGPU (WebGPU/WebGL2), and .NET 10 WebAssembly AOT." />
   <script>
     (function () {
       try {
@@ -62,8 +62,8 @@
           <p class="lead">
             Every sample from Microsoft&rsquo;s <code>WPF-Samples/Sample Applications</code> runs directly in your browser using
             <a href="https://github.com/wieslawsoltes/LibreWPF" target="_blank" rel="noopener noreferrer">LibreWPF</a>,
-            <a href="https://github.com/wieslawsoltes/FerroUI" target="_blank" rel="noopener noreferrer">FerroUI</a>&rsquo;s retained compositor &amp; Vello renderer,
-            and <a href="https://github.com/wieslawsoltes/ProGPU" target="_blank" rel="noopener noreferrer">ProGPU</a>&rsquo;s runtime packaging &mdash;
+            <a href="https://github.com/wieslawsoltes/FerroUI" target="_blank" rel="noopener noreferrer">FerroUI</a>&rsquo;s retained compositor,
+            and <a href="https://github.com/wieslawsoltes/ProGPU" target="_blank" rel="noopener noreferrer">ProGPU</a>&rsquo;s GPU renderer (WebGPU with automatic WebGL2 fallback) &mdash;
             compiled in Release with .NET 10 WASM AOT &amp; IL trimming.
           </p>
 
@@ -92,7 +92,7 @@
           </div>
           <div class="stat-card">
             <dt>Engine Stack</dt>
-            <dd>FerroUI + Vello</dd>
+            <dd>FerroUI + ProGPU</dd>
           </div>
         </dl>
       </div>
