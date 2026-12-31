@@ -8,7 +8,8 @@ const sampleBadge = document.getElementById('sample-badge');
 const frameworkMeta = document.querySelector('meta[name="librewpf-framework-base"]');
 const sampleMeta = document.querySelector('meta[name="librewpf-sample"]');
 const assetsMeta = document.querySelector('meta[name="librewpf-assets-base"]');
-const dotnetUrl = frameworkMeta?.getAttribute('content') || './_framework/dotnet.js';
+const rawDotnetUrl = frameworkMeta?.getAttribute('content') || './_framework/dotnet.js';
+const dotnetUrl = new URL(rawDotnetUrl, window.location.href).href;
 const assetsBase = assetsMeta?.getAttribute('content') || '../_assets';
 
 const querySample = new URLSearchParams(window.location.search).get('sample');
